@@ -9,7 +9,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
   photo = "/photo.png"
   location = "São Paulo, Brazil"
   description = "Diego Amaral is a cloud platform engineer in São Paulo working on Kubernetes platforms and observability pipelines."
-  intro = "I'm Diego Amaral, a cloud platform engineer in São Paulo. I run Kubernetes platforms across cloud and onsite clusters and build the telemetry pipelines that show what they are doing."
+  intro = "I'm Diego Amaral, a platform engineer in São Paulo. I do engineering the easy way, which is usually the hardest one to find. Since 2020 that has mostly meant OpenTelemetry, at Tembici, Itaú, C6 Bank, PicPay and dLocal, and now for a company that builds autonomous vehicles."
   bragDocument = "https://dgooscn.thesimple.ink/"
 
 [[params.links]]
