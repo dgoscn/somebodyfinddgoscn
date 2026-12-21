@@ -1,6 +1,20 @@
-{{ define "main" }}
-<div class="my-40 text-center">
-  <h1 class="text-7xl font-bold">404</h1>
-  <p class="font-light text-xl opacity-80">Page not found</p>
-</div>
-{{ end }}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found, {{ site.Title }}</title>
+    <meta name="color-scheme" content="light dark" />
+    {{ $css := resources.Get "css/site.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
+  </head>
+  <body>
+    <main>
+      <header class="intro">
+        <h1>Nobody found this page</h1>
+        <p class="lede">The address does not match anything on this site.</p>
+        <p class="actions"><a class="button" href="{{ site.Home.RelPermalink }}">Go to the home page</a></p>
+      </header>
+    </main>
+  </body>
+</html>

@@ -1,55 +1,247 @@
-/* Custom Styles */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/ibm-plex-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/ibm-plex-sans-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f2f5f9;
+  --surface: #ffffff;
+  --ink: #14233b;
+  --muted: #56677f;
+  --line: #d3dce8;
+  --span: #2b63c9;
+  --live: #c77d00;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1b2d;
+    --surface: #16263d;
+    --ink: #e8eef6;
+    --muted: #9aaac0;
+    --line: #2a3b54;
+    --span: #76a6f5;
+    --live: #f2b544;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
 body {
-  font-family: "Inter", sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--body);
+}
+main,
+footer {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  color: var(--span);
+}
+:focus-visible {
+  outline: 3px solid var(--span);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.muted {
+  color: var(--muted);
 }
 
-/* Fonts */
+/* Intro */
+.intro {
+  padding: 4.5rem 0 4rem;
+}
+.photo {
+  display: block;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  margin-bottom: 2rem;
+}
+h1 {
+  margin: 0;
+  font: 800 clamp(3rem, 11vw, 8rem) / 0.92 var(--display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.lede {
+  max-width: 40rem;
+  margin: 2rem 0 0;
+  font-size: 1.3125rem;
+  line-height: 1.5;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+}
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:hover {
+  background: var(--span);
+  border-color: var(--span);
+  color: var(--bg);
+}
+.button.quiet {
+  background: transparent;
+  color: var(--ink);
+}
+.button.quiet:hover {
+  background: transparent;
+  color: var(--span);
+}
 
-/* inter-300 - latin */
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 300;
-  src: url("/fonts/inter-v3-latin-300.eot"); /* IE9 Compat Modes */
-  src: local(""),
-    url("/fonts/inter-v3-latin-300.eot?#iefix") format("embedded-opentype"),
-    /* IE6-IE8 */ url("/fonts/inter-v3-latin-300.woff2") format("woff2"),
-    /* Super Modern Browsers */ url("/fonts/inter-v3-latin-300.woff")
-      format("woff"),
-    /* Modern Browsers */ url("/fonts/inter-v3-latin-300.ttf")
-      format("truetype"),
-    /* Safari, Android, iOS */ url("/fonts/inter-v3-latin-300.svg#Inter")
-      format("svg"); /* Legacy iOS */
+/* Sections */
+h2 {
+  margin: 0 0 0.5rem;
+  font: 700 1.75rem/1.15 var(--display);
+  letter-spacing: -0.015em;
 }
-/* inter-500 - latin */
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 500;
-  src: url("/fonts/inter-v3-latin-500.eot"); /* IE9 Compat Modes */
-  src: local(""),
-    url("/fonts/inter-v3-latin-500.eot?#iefix") format("embedded-opentype"),
-    /* IE6-IE8 */ url("/fonts/inter-v3-latin-500.woff2") format("woff2"),
-    /* Super Modern Browsers */ url("/fonts/inter-v3-latin-500.woff")
-      format("woff"),
-    /* Modern Browsers */ url("/fonts/inter-v3-latin-500.ttf")
-      format("truetype"),
-    /* Safari, Android, iOS */ url("/fonts/inter-v3-latin-500.svg#Inter")
-      format("svg"); /* Legacy iOS */
+
+/* Experience */
+.jobs {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border-top: 2px solid var(--ink);
 }
-/* inter-700 - latin */
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 700;
-  src: url("/fonts/inter-v3-latin-700.eot"); /* IE9 Compat Modes */
-  src: local(""),
-    url("/fonts/inter-v3-latin-700.eot?#iefix") format("embedded-opentype"),
-    /* IE6-IE8 */ url("/fonts/inter-v3-latin-700.woff2") format("woff2"),
-    /* Super Modern Browsers */ url("/fonts/inter-v3-latin-700.woff")
-      format("woff"),
-    /* Modern Browsers */ url("/fonts/inter-v3-latin-700.ttf")
-      format("truetype"),
-    /* Safari, Android, iOS */ url("/fonts/inter-v3-latin-700.svg#Inter")
-      format("svg"); /* Legacy iOS */
+.job {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  column-gap: 2rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.when {
+  margin: 0.15rem 0 0;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.what {
+  max-width: 44rem;
+}
+.what h3 {
+  margin: 0;
+  font: 700 1.25rem/1.25 var(--display);
+  letter-spacing: -0.01em;
+}
+.what p {
+  margin: 0.75rem 0 0;
+}
+.what .where {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+}
+
+/* Skills, certifications, education */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem;
+  margin: 5rem 0;
+}
+.columns h2 {
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--ink);
+}
+.plain,
+.tags,
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.plain li {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.4;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tags li {
+  padding: 0.2rem 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+
+/* Footer */
+footer {
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+  border-top: 2px solid var(--ink);
+}
+.found {
+  margin: 0 0 1.25rem;
+  font: 700 clamp(1.5rem, 4vw, 2.5rem) / 1.15 var(--display);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  font-weight: 600;
+}
+
+@media (max-width: 60rem) {
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    margin: 3.5rem 0;
+  }
+  .job {
+    grid-template-columns: 1fr;
+    row-gap: 0.25rem;
+    padding: 1.25rem 0;
+  }
+}
+@media (max-width: 34rem) {
+  .intro {
+    padding: 3rem 0;
+  }
+  .lede {
+    font-size: 1.125rem;
+  }
 }

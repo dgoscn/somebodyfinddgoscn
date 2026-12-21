@@ -1,7 +1,83 @@
-{{ define "main" }}
-  {{- partial "hero.html" . -}}
-  <!-- {{- partial "codepen-gallery.html" . -}} -->
-  {{- partial "resume.html" . -}}
-  {{- partial "contact-cta.html" . -}}
-  {{- partial "social.html" . -}}
-{{ end }}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ site.Title }}</title>
+    <meta name="description" content="{{ site.Params.description }}" />
+    <meta name="author" content="{{ site.Params.author }}" />
+    <meta property="og:title" content="{{ site.Title }}" />
+    <meta property="og:description" content="{{ site.Params.description }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{ site.BaseURL }}" />
+    <meta property="og:image" content="{{ site.Params.photo | absURL }}" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="{{ "favicon.ico" | relURL }}" />
+    <link rel="preload" href="{{ "fonts/bricolage-grotesque.woff2" | relURL }}" as="font" type="font/woff2" crossorigin />
+    {{ $css := resources.Get "css/site.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
+  </head>
+  <body>
+    {{ $r := hugo.Data.resume }}
+    <main>
+      <header class="intro">
+        <img class="photo" src="{{ site.Params.photo | relURL }}" alt="Portrait of {{ site.Params.author }}" width="112" height="112" />
+        <h1>Somebody find Diego</h1>
+        <p class="lede">{{ site.Params.intro }}</p>
+        <p class="actions">
+          <a class="button" href="{{ site.Params.bragDocument }}" rel="noopener">Read the brag document</a>
+          <a class="button quiet" href="mailto:{{ site.Params.email }}">Email Diego</a>
+        </p>
+      </header>
+
+      <section aria-labelledby="experience">
+        <h2 id="experience">Experience</h2>
+        <ol class="jobs">
+          {{ range $r.work }}
+          <li class="job">
+            <p class="when">{{ .when }}</p>
+            <div class="what">
+              <h3>{{ .role }}</h3>
+              <p class="where">{{ .company }}</p>
+              {{ range .details }}<p>{{ . }}</p>{{ end }}
+            </div>
+          </li>
+          {{ end }}
+        </ol>
+      </section>
+
+      <div class="columns">
+        <section aria-labelledby="skills">
+          <h2 id="skills">Skills</h2>
+          <ul class="tags">
+            {{ range $r.skills }}<li>{{ . }}</li>{{ end }}
+          </ul>
+        </section>
+
+        <section aria-labelledby="certs">
+          <h2 id="certs">Certifications</h2>
+          <ul class="plain">
+            {{ range $r.certifications }}<li>{{ . }}</li>{{ end }}
+          </ul>
+        </section>
+
+        <section aria-labelledby="education">
+          <h2 id="education">Education</h2>
+          <ul class="plain">
+            {{ range $r.education }}
+            <li><strong>{{ .name }}</strong><br />{{ .provider }}<br /><span class="muted">{{ .when }}</span></li>
+            {{ end }}
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p class="found">Found him. Write to <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+      <ul class="links">
+        {{ range site.Params.links }}<li><a href="{{ .url }}" rel="noopener me">{{ .name }}</a></li>{{ end }}
+      </ul>
+      <p class="muted">{{ site.Params.location }}. Copyright {{ now.Year }} {{ site.Params.author }}.</p>
+    </footer>
+  </body>
+</html>

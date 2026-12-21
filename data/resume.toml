@@ -1,0 +1,117 @@
+# Everything on the home page comes from this file.
+# Jobs are listed in the order they appear here, newest first.
+
+skills = [
+  "Kubernetes", "AWS EKS", "Infrastructure as Code", "GitOps", "ArgoCD",
+  "Helm", "CI/CD", "Atlantis", "Prometheus", "OpenTelemetry", "Python",
+  "Golang", "Platform Engineering",
+]
+
+certifications = [
+  "Certified Kubernetes Administrator",
+  "Certified Kubernetes Application Developer",
+  "Prometheus Certified Associate",
+  "OpenTelemetry Certified Associate",
+  "HashiCorp Terraform Associate",
+  "AWS Certified Solutions Architect, Professional",
+  "AWS Certified DevOps Engineer, Professional",
+  "AWS Certified Security, Specialty",
+  "AWS Certified Developer, Associate",
+]
+
+[[work]]
+  role = "Cloud Platform Engineer"
+  company = "Autonomous mobility technology company"
+  when = "Jan 2026 to present"
+  details = [
+    "Engineering the internal compute platform for an autonomous transportation company across cloud and onsite environments. Kubernetes on AWS EKS and onsite MicroK8s, driven from a GitOps monorepo with ArgoCD and CUE generated Kustomize manifests.",
+    "Own platform observability, with OpenTelemetry pipelines for metrics, traces and logs. Also run cross site connectivity with the Tailscale operator, evaluate metrics backends such as VictoriaMetrics, tune Karpenter autoscaling and troubleshoot incidents across networking, Longhorn storage, DNS and secrets management.",
+  ]
+
+[[work]]
+  role = "Platform Engineer Technical Referent"
+  company = "dLocal"
+  when = "Jun 2025 to Nov 2025"
+  details = [
+    "Led platform infrastructure modernization for a fintech platform. Designed Kubernetes based observability pipelines with GitOps and deployed OpenTelemetry Collector services on EKS using Helm and ArgoCD, with cross account AWS setups covering IAM roles, VPC endpoints and MSK.",
+    "Built telemetry processing components on Kafka consumer and producer patterns inside the Collector ecosystem, and supported engineering teams with documentation and standardized deployments.",
+  ]
+
+[[work]]
+  role = "Platform Engineer Specialist"
+  company = "PicPay"
+  when = "Jul 2023 to Jun 2025"
+  details = [
+    "Led platform infrastructure work for the observability strategy across multiple EKS clusters. Deployed Prometheus, VictoriaMetrics, OpenTelemetry Collector, Filebeat, Logstash and OpenSearch with ArgoCD and Helm.",
+    "Defined SLIs and SLOs for the metrics pipeline and set monitoring standards and proactive alerting.",
+  ]
+
+[[work]]
+  role = "Platform Engineer Specialist"
+  company = "C6 Bank"
+  when = "Feb 2022 to Mar 2023"
+  details = [
+    "Built and maintained the metrics platform on Kubernetes, Prometheus Operator and EKS. Ran architecture reviews, troubleshot TSDB issues and evaluated storage backends through internal proofs of concept.",
+    "Mentored teammates and led workshops on platform practices.",
+  ]
+
+[[work]]
+  role = "Senior Platform Engineer"
+  company = "Itaú Unibanco"
+  when = "Feb 2021 to Mar 2022"
+  details = [
+    "Led the distributed tracing platform inside the Observability Team, deploying Jaeger on AWS and integrating Istio and Kiali for service mesh observability across Kubernetes environments.",
+    "Wrote documentation, enablement sessions and self service OpenTelemetry instrumentation guides that cut root cause analysis time.",
+  ]
+
+[[work]]
+  role = "DevOps and Platform Engineer"
+  company = "Tembici"
+  when = "Mar 2020 to Feb 2021"
+  details = [
+    "Supported the migration to microservices on AWS with GitHub Actions pipelines and reusable infrastructure modules for EKS, API Gateway and other AWS services.",
+    "Introduced OpenTelemetry through internal proofs of concept and designed instrumentation patterns for microservices.",
+  ]
+
+[[work]]
+  role = "Software Engineer"
+  company = "Levoo"
+  when = "Jul 2018 to Mar 2019"
+  details = [
+    "Maintained a Rails 5 monolith, shipped features, handled operational and infrastructure issues and supported client integrations while acting as interim CTO.",
+  ]
+
+[[work]]
+  role = "Software Engineer Consultant"
+  company = "MRV Engenharia"
+  when = "2018 to 2019"
+
+[[work]]
+  role = "Assistant Professor, Security and Computer Networks"
+  company = "UFRN"
+  when = "2017 to 2018"
+
+[[work]]
+  role = "System Administrator Intern"
+  company = "RNP"
+  when = "2016 to 2018"
+
+[[work]]
+  role = "Educational Robotics Teacher"
+  company = "RoboEduc"
+  when = "2014"
+
+[[work]]
+  role = "Software Engineer Intern"
+  company = "4Soft Jr"
+  when = "2014"
+
+[[education]]
+  name = "Bachelor of Computer Science"
+  provider = "Universidade Federal do Rio Grande do Norte"
+  when = "2014 to 2019"
+
+[[education]]
+  name = "Digital Product Leadership"
+  provider = "TERA"
+  when = "Jun 2019 to Aug 2019"

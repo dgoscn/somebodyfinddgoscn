@@ -1,4 +1,4 @@
-/node_modules
-/exampleSite/public
-/exampleSite/hugo_stats.json
+/public
+/resources
+.hugo_build.lock
 .DS_Store
