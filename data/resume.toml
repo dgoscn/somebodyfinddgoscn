@@ -22,6 +22,7 @@ certifications = [
 [[work]]
   role = "Software Engineer"
   company = "Glydways"
+  url = "https://www.glydways.com/"
   when = "Jan 2026 to present"
   details = [
     "Software engineer on the Compute Platform team at Glydways, an autonomous transportation company, focused on cloud computing, observability, infrastructure and software engineering. We run Kubernetes on AWS EKS and on MicroK8s clusters at onsite depots, all driven from one GitOps monorepo with ArgoCD and CUE generated Kustomize manifests.",
@@ -32,6 +33,7 @@ certifications = [
 [[work]]
   role = "Platform Engineer Technical Referent"
   company = "dLocal"
+  url = "https://www.dlocal.com/"
   when = "Jun 2025 to Nov 2025"
   details = [
     "Designed Kubernetes based observability pipelines with GitOps and deployed OpenTelemetry Collector services on EKS using Helm and ArgoCD, with cross account AWS setups covering IAM roles, VPC endpoints and MSK.",
@@ -41,6 +43,7 @@ certifications = [
 [[work]]
   role = "Platform Engineer Specialist"
   company = "PicPay"
+  url = "https://picpay.com/"
   when = "Jul 2023 to Jun 2025"
   details = [
     "Led platform infrastructure work for the observability strategy across multiple EKS clusters. Deployed Prometheus, VictoriaMetrics, OpenTelemetry Collector, Filebeat, Logstash and OpenSearch with ArgoCD and Helm.",
@@ -50,6 +53,7 @@ certifications = [
 [[work]]
   role = "Platform Engineer Specialist"
   company = "C6 Bank"
+  url = "https://www.c6bank.com.br/"
   when = "Feb 2022 to Mar 2023"
   details = [
     "Built and maintained the metrics platform on Kubernetes, Prometheus Operator and EKS. Ran architecture reviews, troubleshot TSDB issues and evaluated storage backends through internal proofs of concept.",
@@ -59,6 +63,7 @@ certifications = [
 [[work]]
   role = "Senior Platform Engineer"
   company = "Itaú Unibanco"
+  url = "https://www.itau.com.br/"
   when = "Feb 2021 to Mar 2022"
   details = [
     "Led the distributed tracing platform inside the Observability Team, deploying Jaeger on AWS and integrating Istio and Kiali for service mesh observability across Kubernetes environments.",
@@ -68,6 +73,7 @@ certifications = [
 [[work]]
   role = "DevOps and Platform Engineer"
   company = "Tembici"
+  url = "https://www.tembici.com.br/"
   when = "Mar 2020 to Feb 2021"
   details = [
     "Supported the migration to microservices on AWS with GitHub Actions pipelines and reusable infrastructure modules for EKS, API Gateway and other AWS services.",
@@ -77,6 +83,7 @@ certifications = [
 [[work]]
   role = "Software Engineer"
   company = "Levoo"
+  url = "https://mobile.levoo.com.br/"
   when = "Jul 2018 to Mar 2019"
   details = [
     "Maintained a Rails 5 monolith, shipped features, handled operational and infrastructure issues and supported client integrations while acting as interim CTO.",
@@ -85,21 +92,25 @@ certifications = [
 [[work]]
   role = "Software Engineer Consultant"
   company = "MRV Engenharia"
+  url = "https://www.mrv.com.br/"
   when = "2018 to 2019"
 
 [[work]]
   role = "Assistant Professor, Security and Computer Networks"
   company = "UFRN"
+  url = "https://www.ufrn.br/"
   when = "2017 to 2018"
 
 [[work]]
   role = "System Administrator Intern"
   company = "RNP"
+  url = "https://www.rnp.br/"
   when = "2016 to 2018"
 
 [[work]]
   role = "Educational Robotics Teacher"
   company = "RoboEduc"
+  url = "https://www.roboeduc.com.br/"
   when = "2014"
 
 [[work]]

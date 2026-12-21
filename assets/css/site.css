@@ -213,6 +213,12 @@ h2 {
   margin: 0.15rem 0 0;
   color: var(--muted);
 }
+.where a {
+  text-decoration-color: var(--line);
+}
+.where a:hover {
+  text-decoration-color: currentColor;
+}
 
 /* Skills, certifications, education */
 .columns {
