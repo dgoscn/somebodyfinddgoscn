@@ -92,6 +92,19 @@ h1 {
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
+.cursor {
+  animation: blink 1.1s steps(1, end) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}
 .lede {
   max-width: 40rem;
   margin: 2rem 0 0;
@@ -227,6 +240,10 @@ footer {
   gap: 1.5rem;
   margin-bottom: 2rem;
   font-weight: 600;
+}
+
+.links .muted {
+  font-weight: 400;
 }
 
 @media (max-width: 60rem) {

@@ -21,13 +21,56 @@
     {{ $r := hugo.Data.resume }}
     <main>
       <header class="intro">
-        <img class="photo" src="{{ site.Params.photo | relURL }}" alt="Portrait of {{ site.Params.author }}" width="112" height="112" />
-        <h1>Somebody find Diego</h1>
+        <img class="photo" id="photo" src="{{ site.Params.photo | relURL }}" alt="Portrait of {{ site.Params.author }}" width="112" height="112" />
+        <script>
+          (function () {
+            var img = document.getElementById("photo");
+            if (!img || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            var canvas = document.createElement("canvas");
+            if (!canvas.getContext) return;
+            var size = 224;
+            var steps = [3, 4, 6, 8, 12, 16, 24, 32, 48, 72, 112];
+            var pos = getComputedStyle(img).objectPosition.split(" ");
+            var px = parseFloat(pos[0]) / 100;
+            var py = parseFloat(pos[1]) / 100;
+            if (isNaN(px)) px = 0.5;
+            if (isNaN(py)) py = 0.5;
+            var small = document.createElement("canvas");
+            var ctx = canvas.getContext("2d");
+            var sctx = small.getContext("2d");
+            var i = 0;
+            canvas.width = canvas.height = size;
+            canvas.className = "photo";
+            canvas.setAttribute("aria-hidden", "true");
+            img.style.display = "none";
+            img.parentNode.insertBefore(canvas, img);
+            function done() {
+              canvas.remove();
+              img.style.display = "";
+            }
+            function draw() {
+              var n = steps[i];
+              var w = img.naturalWidth;
+              var h = img.naturalHeight;
+              var s = Math.min(w, h);
+              small.width = small.height = n;
+              sctx.drawImage(img, (w - s) * px, (h - s) * py, s, s, 0, 0, n, n);
+              ctx.imageSmoothingEnabled = false;
+              ctx.clearRect(0, 0, size, size);
+              ctx.drawImage(small, 0, 0, n, n, 0, 0, size, size);
+              i += 1;
+              if (i < steps.length) setTimeout(draw, 120);
+              else setTimeout(done, 120);
+            }
+            if (img.complete && img.naturalWidth) draw();
+            else {
+              img.addEventListener("load", draw);
+              img.addEventListener("error", done);
+            }
+          })();
+        </script>
+        <h1>Somebody find Diego<span class="cursor" aria-hidden="true">_</span></h1>
         {{ range $i, $p := site.Params.intro }}<p class="{{ if $i }}about{{ else }}lede{{ end }}">{{ $p }}</p>{{ end }}
-        <p class="actions">
-          <a class="button" href="{{ site.Params.bragDocument }}" rel="noopener">Read the brag document</a>
-          <a class="button quiet" href="mailto:{{ site.Params.email }}">Email Diego</a>
-        </p>
       </header>
 
       <section aria-labelledby="experience">
@@ -76,6 +119,7 @@
       <p class="found">Found him. Write to <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
       <ul class="links">
         {{ range site.Params.links }}<li><a href="{{ .url }}" rel="noopener me">{{ .name }}</a></li>{{ end }}
+        <li><a href="{{ site.Params.bragDocument }}" rel="noopener">Brag document</a> <span class="muted">from 2023, outdated</span></li>
       </ul>
       <p class="muted">{{ site.Params.location }}. Copyright {{ now.Year }} {{ site.Params.author }}.</p>
     </footer>
