@@ -23,7 +23,7 @@
       <header class="intro">
         <img class="photo" src="{{ site.Params.photo | relURL }}" alt="Portrait of {{ site.Params.author }}" width="112" height="112" />
         <h1>Somebody find Diego</h1>
-        <p class="lede">{{ site.Params.intro }}</p>
+        {{ range $i, $p := site.Params.intro }}<p class="{{ if $i }}about{{ else }}lede{{ end }}">{{ $p }}</p>{{ end }}
         <p class="actions">
           <a class="button" href="{{ site.Params.bragDocument }}" rel="noopener">Read the brag document</a>
           <a class="button quiet" href="mailto:{{ site.Params.email }}">Email Diego</a>

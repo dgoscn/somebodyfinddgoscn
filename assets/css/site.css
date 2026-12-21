@@ -83,6 +83,7 @@ a:hover {
   width: 7rem;
   height: 7rem;
   border-radius: 50%;
+  object-fit: cover;
   margin-bottom: 2rem;
 }
 h1 {
@@ -96,6 +97,10 @@ h1 {
   margin: 2rem 0 0;
   font-size: 1.3125rem;
   line-height: 1.5;
+}
+.about {
+  max-width: 40rem;
+  margin: 1rem 0 0;
 }
 .actions {
   display: flex;

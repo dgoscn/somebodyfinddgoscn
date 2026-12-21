@@ -21,11 +21,13 @@ certifications = [
 
 [[work]]
   role = "Cloud Platform Engineer"
-  company = "Autonomous mobility technology company"
+  company = "Glydways"
   when = "Jan 2026 to present"
   details = [
-    "Engineering the internal compute platform for an autonomous transportation company across cloud and onsite environments. Kubernetes on AWS EKS and onsite MicroK8s, driven from a GitOps monorepo with ArgoCD and CUE generated Kustomize manifests.",
-    "Own platform observability, with OpenTelemetry pipelines for metrics, traces and logs. Also run cross site connectivity with the Tailscale operator, evaluate metrics backends such as VictoriaMetrics, tune Karpenter autoscaling and troubleshoot incidents across networking, Longhorn storage, DNS and secrets management.",
+    "Part of the Compute Platform team at Glydways, an autonomous transportation company. We run Kubernetes on AWS EKS and on MicroK8s clusters at onsite depots, all driven from one GitOps monorepo with ArgoCD and CUE generated Kustomize manifests.",
+    "Helped start the OpenTelemetry Collector rollout in early 2026, when the company had none, and now own the pipelines that carry metrics, traces and logs across cloud and onsite clusters.",
+    "Deployed VictoriaMetrics and Grafana on cloud and onsite clusters as an open source metrics backend.",
+    "The rest is keeping the platform healthy. I manage private networking between sites with Tailscale, tune node autoscaling with Karpenter, and respond to incidents when storage, DNS or networking break.",
   ]
 
 [[work]]
