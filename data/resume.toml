@@ -25,9 +25,8 @@ certifications = [
   url = "https://www.glydways.com/"
   when = "Jan 2026 to present"
   details = [
-    "Software engineer on the Compute Platform team at Glydways, an autonomous transportation company, focused on cloud computing, observability, infrastructure and software engineering. We run Kubernetes on AWS EKS and on MicroK8s clusters at onsite depots, all driven from one GitOps monorepo with ArgoCD and CUE generated Kustomize manifests.",
-    "Helped start the OpenTelemetry Collector rollout in early 2026, when the company had none, and now own the pipelines that carry metrics, traces and logs across cloud and onsite clusters.",
-    "Deployed VictoriaMetrics and Grafana on cloud and onsite clusters as an open source metrics backend.",
+    "At Glydways, an autonomous transportation company, I am part of the Compute Platform team. My work spans the areas the team owns: cloud computing, infrastructure, observability and the software engineering behind them.",
+    "It is a robust platform. Kubernetes runs in the cloud and on premises, delivery is managed through GitOps pipelines, and the whole thing is deeply integrated with CI and the systems around it. My work reaches across all of it: networking, storage, security, cost, observability, internal tooling and incident response, wherever the platform needs engineering.",
   ]
 
 [[work]]
