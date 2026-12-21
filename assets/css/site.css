@@ -54,6 +54,19 @@ body {
   color: var(--text);
   font: 400 1rem/1.6 var(--body);
 }
+/* Faint artwork behind the page colour, visible only around its centre */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -30%;
+  z-index: -1;
+  background: url("/bg.jpg") center / cover no-repeat;
+  opacity: 0.05;
+  mix-blend-mode: luminosity;
+  -webkit-mask-image: radial-gradient(circle closest-side at center, #000 0%, transparent 62%);
+  mask-image: radial-gradient(circle closest-side at center, #000 0%, transparent 62%);
+  pointer-events: none;
+}
 main,
 footer {
   max-width: 68rem;
@@ -90,8 +103,8 @@ strong,
 }
 .photo {
   display: block;
-  width: 5rem;
-  height: 5rem;
+  width: 9rem;
+  height: 9rem;
   border-radius: 50%;
   object-fit: cover;
   margin-bottom: 1.5rem;
