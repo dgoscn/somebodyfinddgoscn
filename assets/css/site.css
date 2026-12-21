@@ -21,6 +21,7 @@
   --bg: #f2f5f9;
   --surface: #ffffff;
   --ink: #14233b;
+  --text: #33425a;
   --muted: #56677f;
   --line: #d3dce8;
   --span: #2b63c9;
@@ -33,6 +34,7 @@
     --bg: #0f1b2d;
     --surface: #16263d;
     --ink: #e8eef6;
+    --text: #c9d3e2;
     --muted: #9aaac0;
     --line: #2a3b54;
     --span: #76a6f5;
@@ -49,7 +51,7 @@ html {
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--ink);
+  color: var(--text);
   font: 400 1.0625rem/1.6 var(--body);
 }
 main,
@@ -74,6 +76,14 @@ a:hover {
   color: var(--muted);
 }
 
+h1,
+h2,
+h3,
+strong,
+.found {
+  color: var(--ink);
+}
+
 /* Intro */
 .intro {
   padding: 4.5rem 0 4rem;
@@ -88,7 +98,7 @@ a:hover {
 }
 h1 {
   margin: 0;
-  font: 800 clamp(2.25rem, 6vw, 4rem) / 1 var(--display);
+  font: 600 clamp(2.25rem, 6vw, 4rem) / 1 var(--display);
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
@@ -108,8 +118,8 @@ h1 {
 .lede {
   max-width: 40rem;
   margin: 2rem 0 0;
-  font-size: 1.3125rem;
-  line-height: 1.5;
+  font-size: 1.1875rem;
+  line-height: 1.55;
 }
 .about {
   max-width: 40rem;
@@ -146,7 +156,7 @@ h1 {
 /* Sections */
 h2 {
   margin: 0 0 0.5rem;
-  font: 700 1.75rem/1.15 var(--display);
+  font: 600 1.75rem/1.15 var(--display);
   letter-spacing: -0.015em;
 }
 
@@ -175,7 +185,7 @@ h2 {
 }
 .what h3 {
   margin: 0;
-  font: 700 1.25rem/1.25 var(--display);
+  font: 600 1.25rem/1.25 var(--display);
   letter-spacing: -0.01em;
 }
 .what p {
@@ -230,7 +240,7 @@ footer {
 }
 .found {
   margin: 0 0 1.25rem;
-  font: 700 clamp(1.5rem, 4vw, 2.5rem) / 1.15 var(--display);
+  font: 600 clamp(1.5rem, 4vw, 2.5rem) / 1.15 var(--display);
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }

@@ -8,12 +8,12 @@ disableKinds = ["taxonomy", "term", "RSS"]
   email = "diego.amar4l@gmail.com"
   photo = "/photo.png"
   location = "São Paulo, Brazil"
-  description = "Diego Amaral is a cloud platform engineer in São Paulo working on Kubernetes platforms and observability pipelines."
+  description = "Diego Amaral is a software engineer in São Paulo working on cloud computing, observability and infrastructure."
   intro = [
-    "Hello, I'm Diego Amaral, a Cloud Platform Engineer based in São Paulo.",
+    "Hey, I'm Diego Amaral, a Software Engineer based in São Paulo.",
+    "At Glydways I work on cloud computing, observability, infrastructure and the software engineering that holds them together.",
     "One of my first jobs was teaching robotics to kids. I still think most of the work is the same: get a machine to show what it is doing, then explain it to someone else.",
-    "These days the machines are Kubernetes clusters and the explaining is done with traces, metrics and logs. I've built observability platforms for banks, fintechs and now autonomous vehicles, and picked up certifications in OpenTelemetry, Prometheus, AWS and Kubernetes along the way.",
-    "I like reliable systems, sharing what I learn, and making complicated things a little simpler.",
+    "I've done that for banks, fintechs and now autonomous vehicles. I like reliable systems, sharing what I learn, and making complicated things a little simpler.",
   ]
   bragDocument = "https://dgooscn.thesimple.ink/"
 
