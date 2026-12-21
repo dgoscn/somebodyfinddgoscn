@@ -10,10 +10,10 @@ disableKinds = ["taxonomy", "term", "RSS"]
   location = "São Paulo, Brazil"
   description = "Diego Amaral is a cloud platform engineer in São Paulo working on Kubernetes platforms and observability pipelines."
   intro = [
-    "Hello, I'm Diego Amaral, currently working as a Cloud Platform Engineer.",
-    "With a strong foundation in Distributed Tracing, Metrics, and Logging, I've led efforts to build scalable and reliable observability platforms across financial and tech environments. I'm certified in OpenTelemetry, Prometheus, AWS, and Kubernetes, and I bring hands-on experience designing and operating cloud-native observability stacks.",
-    "I'm driven by building reliable systems, sharing knowledge, and creating impact through well-instrumented platforms.",
-    "I believe that great engineering is built through collaboration, empathy, and a relentless drive to simplify the complex.",
+    "Hello, I'm Diego Amaral, a Cloud Platform Engineer based in São Paulo.",
+    "One of my first jobs was teaching robotics to kids. I still think most of the work is the same: get a machine to show what it is doing, then explain it to someone else.",
+    "These days the machines are Kubernetes clusters and the explaining is done with traces, metrics and logs. I've built observability platforms for banks, fintechs and now autonomous vehicles, and picked up certifications in OpenTelemetry, Prometheus, AWS and Kubernetes along the way.",
+    "I like reliable systems, sharing what I learn, and making complicated things a little simpler.",
   ]
   bragDocument = "https://dgooscn.thesimple.ink/"
 

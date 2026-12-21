@@ -35,7 +35,7 @@ certifications = [
   company = "dLocal"
   when = "Jun 2025 to Nov 2025"
   details = [
-    "Led platform infrastructure modernization for a fintech platform. Designed Kubernetes based observability pipelines with GitOps and deployed OpenTelemetry Collector services on EKS using Helm and ArgoCD, with cross account AWS setups covering IAM roles, VPC endpoints and MSK.",
+    "Designed Kubernetes based observability pipelines with GitOps and deployed OpenTelemetry Collector services on EKS using Helm and ArgoCD, with cross account AWS setups covering IAM roles, VPC endpoints and MSK.",
     "Built telemetry processing components on Kafka consumer and producer patterns inside the Collector ecosystem, and supported engineering teams with documentation and standardized deployments.",
   ]
 

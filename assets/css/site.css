@@ -111,24 +111,23 @@ h1 {
 .button {
   display: inline-block;
   padding: 0.7rem 1.2rem;
-  border: 2px solid var(--ink);
-  background: var(--ink);
-  color: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--span) 45%, transparent);
+  background: color-mix(in srgb, var(--span) 14%, transparent);
+  color: var(--ink);
   font-weight: 600;
   text-decoration: none;
 }
 .button:hover {
-  background: var(--span);
-  border-color: var(--span);
-  color: var(--bg);
-}
-.button.quiet {
-  background: transparent;
+  background: color-mix(in srgb, var(--span) 26%, transparent);
   color: var(--ink);
 }
-.button.quiet:hover {
+.button.quiet {
+  border-color: var(--line);
   background: transparent;
-  color: var(--span);
+}
+.button.quiet:hover {
+  border-color: var(--muted);
+  background: transparent;
 }
 
 /* Sections */
