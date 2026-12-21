@@ -123,5 +123,26 @@
       </ul>
       <p class="muted">{{ site.Params.location }}. Copyright {{ now.Year }} {{ site.Params.author }}.</p>
     </footer>
+    <script>
+      (function () {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var root = document.documentElement;
+        var queued = false;
+        function update() {
+          queued = false;
+          var max = root.scrollHeight - window.innerHeight;
+          var progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          root.style.setProperty("--glow", (1 - progress).toFixed(3));
+        }
+        function request() {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(update);
+        }
+        window.addEventListener("scroll", request, { passive: true });
+        window.addEventListener("resize", request);
+        update();
+      })();
+    </script>
   </body>
 </html>

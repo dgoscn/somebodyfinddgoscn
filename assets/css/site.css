@@ -60,6 +60,8 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
+  transform-origin: 100% 100%;
+  transform: scale(var(--glow, 1));
   background: radial-gradient(ellipse 75% 65% at 100% 100%, rgba(202, 157, 67, 0.2), rgba(202, 157, 67, 0.07) 45%, transparent 72%);
   pointer-events: none;
 }
