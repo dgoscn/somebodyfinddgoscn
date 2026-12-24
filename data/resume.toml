@@ -1,5 +1,7 @@
 # Everything on the home page comes from this file.
 # Jobs are listed in the order they appear here, newest first.
+# The first few show on the home page. See featuredJobs in config.toml.
+# A job with a [work.story] block gets an expandable section on the story page.
 
 skills = [
   "Kubernetes", "AWS EKS", "Infrastructure as Code", "GitOps", "ArgoCD",
@@ -29,6 +31,12 @@ certifications = [
     "It is a robust platform. Kubernetes runs in the cloud and on premises, delivery is managed through GitOps pipelines, and the whole thing is deeply integrated with CI and the systems around it. My work reaches across all of it: networking, storage, security, cost, observability, internal tooling and incident response, wherever the platform needs engineering.",
   ]
 
+  [work.story]
+    market = "Autonomous vehicles are leaving the lab and becoming a service that has to be operated every day, which puts cloud problems on site, next to the vehicles. Open source observability has matured enough to take over work that used to go to paid platforms."
+    found = "An autonomous transportation company running Kubernetes in the cloud and on premises, with an observability stack still to be built."
+    did = "Work across the whole platform: GitOps delivery, networking, storage, security, cost and incident response, with observability as the part I helped start."
+    mattered = "Engineers can see what their systems are doing, in the cloud and at the sites, through pipelines the platform team owns."
+
 [[work]]
   role = "Platform Engineer Technical Referent"
   company = "dLocal"
@@ -38,6 +46,12 @@ certifications = [
     "Designed Kubernetes based observability pipelines with GitOps and deployed OpenTelemetry Collector services on EKS using Helm and ArgoCD, with cross account AWS setups covering IAM roles, VPC endpoints and MSK.",
     "Built telemetry processing components on Kafka consumer and producer patterns inside the Collector ecosystem, and supported engineering teams with documentation and standardized deployments.",
   ]
+
+  [work.story]
+    market = "By 2025 OpenTelemetry had become the default way to collect telemetry. The conversation had moved from adopting it to running it well, at scale and at a reasonable cost."
+    found = "A fintech platform that needed standard telemetry pipelines across several AWS accounts."
+    did = "Designed observability pipelines on Kubernetes with GitOps, deployed OpenTelemetry Collectors on EKS and built processing components on Kafka inside the Collector ecosystem."
+    mattered = "Teams got documented, standardized deployments in place of one off setups."
 
 [[work]]
   role = "Platform Engineer Specialist"
@@ -49,6 +63,12 @@ certifications = [
     "Defined SLIs and SLOs for the metrics pipeline and set monitoring standards and proactive alerting.",
   ]
 
+  [work.story]
+    market = "Pix had made instant payments an everyday habit across Brazil, and PicPay had been there first: since 2012 the app had offered instant transfers between people and QR code payments, years before the central bank system existed. Meanwhile observability bills had become a topic for leadership, and companies were pulling telemetry back from vendors into open source stacks they ran themselves."
+    found = "One of the largest payment apps in the country, with tens of millions of users spread over a territory the size of a continent. At that volume the observability strategy had to cover many EKS clusters and a stream of telemetry to match."
+    did = "Led the platform work behind that strategy: Prometheus, VictoriaMetrics, OpenTelemetry Collector and the logging stack, all delivered with ArgoCD and Helm."
+    mattered = "The metrics pipeline got its own SLIs and SLOs, along with monitoring standards and alerting that warns before users notice."
+
 [[work]]
   role = "Platform Engineer Specialist"
   company = "C6 Bank"
@@ -58,6 +78,12 @@ certifications = [
     "Built and maintained the metrics platform on Kubernetes, Prometheus Operator and EKS. Ran architecture reviews, troubleshot TSDB issues and evaluated storage backends through internal proofs of concept.",
     "Mentored teammates and led workshops on platform practices.",
   ]
+
+  [work.story]
+    market = "Prometheus was the de facto standard for metrics, and everyone running it at scale was hitting the same wall: long term storage and high cardinality. Thanos, Cortex, VictoriaMetrics and the newly released Mimir were the answers on the table."
+    found = "The metrics platform of a digital bank, built on Kubernetes, Prometheus Operator and EKS."
+    did = "Built and maintained it, ran architecture reviews, chased down TSDB problems and tested other storage backends through proofs of concept."
+    mattered = "The team grew along with the platform, through mentoring and workshops on platform practices."
 
 [[work]]
   role = "Senior Platform Engineer"
@@ -69,6 +95,12 @@ certifications = [
     "Wrote documentation, enablement sessions and self service OpenTelemetry instrumentation guides that cut root cause analysis time.",
   ]
 
+  [work.story]
+    market = "Pix had launched in Brazil in late 2020 and transaction volumes were climbing fast. Banks were breaking systems into microservices on Kubernetes, service meshes were the fashion, and OpenTelemetry had just published its first stable tracing specification."
+    found = "The Observability Team of a very large bank, with services spread across many Kubernetes environments."
+    did = "Led the distributed tracing platform: Jaeger on AWS, with Istio and Kiali for service mesh visibility."
+    mattered = "Wrote the guides and ran the sessions that let teams instrument their own services with OpenTelemetry, which cut the time it took to find a root cause."
+
 [[work]]
   role = "DevOps and Platform Engineer"
   company = "Tembici"
@@ -79,6 +111,12 @@ certifications = [
     "Introduced OpenTelemetry through internal proofs of concept and designed instrumentation patterns for microservices.",
   ]
 
+  [work.story]
+    market = "Kubernetes had won the orchestration race and companies were leaving monoliths for microservices in the cloud. DevOps was turning from a team name into a way of working, and OpenTelemetry was barely a year old."
+    found = "A monolith, and a company in the middle of moving to the cloud."
+    did = "Took part in that move from the inside: AWS foundations, infrastructure as code with reusable modules, GitHub Actions pipelines and the first OpenTelemetry experiments for the new microservices."
+    mattered = "The migration changed how the company worked as much as where it ran. Cloud, infrastructure as code and a DevOps culture arrived together."
+
 [[work]]
   role = "Software Engineer"
   company = "Levoo"
@@ -87,6 +125,12 @@ certifications = [
   details = [
     "Maintained a Rails 5 monolith, shipped features, handled operational and infrastructure issues and supported client integrations while acting as interim CTO.",
   ]
+
+  [work.story]
+    market = "On demand delivery was booming in Brazil and startups were racing to cover the last mile. Most of them, like most startups of the time, ran on a single Rails application."
+    found = "A last mile delivery startup running on a Rails 5 monolith."
+    did = "Maintained the monolith, shipped features, handled operations and infrastructure, and supported client integrations."
+    mattered = "Acted as interim CTO, which meant owning the technical decisions as well as the code."
 
 [[work]]
   role = "Software Engineer Consultant"

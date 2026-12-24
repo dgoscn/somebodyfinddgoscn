@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+  {{ partial "head.html" . }}
+  <body>
+    {{ $r := hugo.Data.resume }}
+    {{ partial "chase.html" . }}
+    {{ partial "menu.html" . }}
+    <main class="notes">
+      <header class="intro story-intro">
+        <p class="back"><a href="{{ site.Home.RelPermalink }}">Somebody find Diego<span aria-hidden="true">_</span></a></p>
+        <h1>{{ .Title }}</h1>
+        <p class="lede">The companies I worked at, what the market looked like at the time, what I found and what I did about it.</p>
+      </header>
+
+      <ul class="stories">
+        {{ range $job := $r.work }}
+        {{ with .story }}
+        <li>
+          <details>
+            <summary><span class="co">{{ $job.company }}</span><span class="ro">{{ $job.role }}</span></summary>
+            <dl>
+              <dt>The market then</dt>
+              <dd>{{ .market }}</dd>
+              <dt>What I found</dt>
+              <dd>{{ .found }}</dd>
+              <dt>What I did</dt>
+              <dd>{{ .did }}</dd>
+              <dt>Why it mattered</dt>
+              <dd>{{ .mattered }}</dd>
+            </dl>
+          </details>
+        </li>
+        {{ end }}
+        {{ end }}
+      </ul>
+
+      <section class="before" aria-labelledby="before">
+        <h2 id="before">Before that</h2>
+        <ul class="plain">
+          {{ range $r.work }}{{ if not .story }}
+          <li><strong>{{ .company }}</strong><br />{{ .role }}</li>
+          {{ end }}{{ end }}
+        </ul>
+      </section>
+    </main>
+
+    {{ partial "footer.html" . }}
+    {{ partial "glow.html" . }}
+  </body>
+</html>

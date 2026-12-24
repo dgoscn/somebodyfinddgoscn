@@ -1,0 +1,309 @@
+<canvas class="chase" id="chase" aria-hidden="true"></canvas>
+<script>
+  (function () {
+    var canvas = document.getElementById("chase");
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+
+    // Pixel grid. Positions below are in grid cells, not screen pixels.
+    var CELL = 5;
+    var PITCH = 6;
+    var ACCENT = "rgb(202, 157, 67)";
+
+    // Lizard anatomy, from the nose to the tip of the tail.
+    var SPACING = 1.3;
+    var RADII = [1.2, 1.7, 1.5, 1.1, 1.6, 1.9, 2.0, 2.0, 1.9, 1.7, 1.3, 1.1, 1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.45, 0.4, 0.35, 0.3];
+    var SHOULDER = 4;
+    var HIP = 9;
+    var DART_SPEED = 26;
+    var TURN_RATE = 4.5;
+    var STRIKE_RANGE = 9;
+
+    var cols = 0;
+    var rows = 0;
+    var colors = {};
+    var spine = [];
+    var heading = 0;
+    var gaitPhase = 0;
+    var mode = "pause";
+    var modeTime = 0.6;
+    var feet = [];
+    var fly = null;
+    var flyHome = null;
+    var flyTimer = 0;
+    var respawn = 0;
+    var tongue = 0;
+    var tongueTarget = null;
+    var wing = 0;
+
+    function rand(a, b) {
+      return a + Math.random() * (b - a);
+    }
+    function readColors() {
+      var style = getComputedStyle(document.documentElement);
+      colors.body = style.getPropertyValue("--muted").trim();
+      colors.head = style.getPropertyValue("--ink").trim();
+    }
+    function resize() {
+      var ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * ratio;
+      canvas.height = window.innerHeight * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      cols = Math.floor(window.innerWidth / PITCH);
+      rows = Math.floor(window.innerHeight / PITCH);
+    }
+    function placeLizard() {
+      spine = [];
+      heading = 0;
+      var x = Math.min(cols * 0.25, 40);
+      var y = rows * 0.62;
+      for (var i = 0; i < RADII.length; i++) spine.push({ x: x - i * SPACING, y: y });
+      feet = [
+        { joint: SHOULDER, side: -1, reach: 2.2, pair: 0 },
+        { joint: SHOULDER, side: 1, reach: 2.2, pair: 1 },
+        { joint: HIP, side: -1, reach: 0.4, pair: 1 },
+        { joint: HIP, side: 1, reach: 0.4, pair: 0 },
+      ];
+      feet.forEach(function (foot) {
+        var rest = restPosition(foot, 0);
+        foot.x = rest.x;
+        foot.y = rest.y;
+        foot.t = 1;
+      });
+    }
+    function placeFly() {
+      var head = spine[0];
+      for (var tries = 0; tries < 40; tries++) {
+        var x = rand(6, cols - 6);
+        var y = rand(8, rows - 6);
+        if (Math.hypot(x - head.x, y - head.y) > 40) {
+          flyHome = { x: x, y: y };
+          fly = { x: x, y: y };
+          flyTimer = rand(2, 4);
+          return;
+        }
+      }
+      flyHome = { x: cols - 10, y: 10 };
+      fly = { x: flyHome.x, y: flyHome.y };
+    }
+
+    // Where a foot wants to be: beside its joint and a little ahead of it.
+    function restPosition(foot, lead) {
+      var j = spine[foot.joint];
+      var prev = spine[foot.joint - 1];
+      var a = Math.atan2(prev.y - j.y, prev.x - j.x);
+      var fx = Math.cos(a);
+      var fy = Math.sin(a);
+      return {
+        x: j.x + fx * (foot.reach + lead) - fy * foot.side * 3.6,
+        y: j.y + fy * (foot.reach + lead) + fx * foot.side * 3.6,
+      };
+    }
+    function stepping(pair) {
+      return feet.some(function (foot) {
+        return foot.pair === pair && foot.t < 1;
+      });
+    }
+
+    function update(dt) {
+      wing += dt * 30;
+      modeTime -= dt;
+      var head = spine[0];
+
+      // The fly hovers, and now and then moves to a nearby spot.
+      if (fly) {
+        flyTimer -= dt;
+        if (flyTimer <= 0) {
+          flyHome = {
+            x: Math.max(6, Math.min(cols - 6, flyHome.x + rand(-14, 14))),
+            y: Math.max(8, Math.min(rows - 6, flyHome.y + rand(-10, 10))),
+          };
+          flyTimer = rand(2, 4.5);
+        }
+        fly.x += (flyHome.x - fly.x) * Math.min(1, dt * 6) + rand(-0.25, 0.25);
+        fly.y += (flyHome.y - fly.y) * Math.min(1, dt * 6) + rand(-0.25, 0.25);
+      } else {
+        respawn -= dt;
+        if (respawn <= 0) placeFly();
+      }
+
+      var distance = fly ? Math.hypot(fly.x - head.x, fly.y - head.y) : Infinity;
+
+      // Lizards move in bursts: a short dart, then a still pause.
+      if (mode === "strike") {
+        tongue += dt * 9;
+        if (tongue >= 1 && fly) {
+          fly = null;
+          respawn = rand(1.5, 2.5);
+        }
+        if (tongue >= 2) {
+          tongue = 0;
+          tongueTarget = null;
+          mode = "pause";
+          modeTime = rand(0.9, 1.5);
+        }
+      } else if (mode === "pause") {
+        if (modeTime <= 0) {
+          if (fly && distance < STRIKE_RANGE) {
+            mode = "strike";
+            tongue = 0;
+            tongueTarget = { x: fly.x, y: fly.y };
+          } else if (fly) {
+            mode = "dart";
+            modeTime = rand(0.35, 0.8);
+          } else {
+            modeTime = 0.3;
+          }
+        }
+      } else if (mode === "dart") {
+        if (modeTime <= 0 || distance < STRIKE_RANGE - 2) {
+          mode = "pause";
+          modeTime = distance < STRIKE_RANGE ? rand(0.25, 0.5) : rand(0.3, 1.0);
+        }
+      }
+
+      var moving = mode === "dart";
+      if (moving && fly) {
+        var want = Math.atan2(fly.y - head.y, fly.x - head.x);
+        var diff = Math.atan2(Math.sin(want - heading), Math.cos(want - heading));
+        heading += Math.max(-TURN_RATE * dt, Math.min(TURN_RATE * dt, diff));
+        gaitPhase += dt * 16;
+        // The head swings a little from side to side as the body runs.
+        var sway = Math.sin(gaitPhase) * 0.22;
+        head.x += Math.cos(heading + sway) * DART_SPEED * dt;
+        head.y += Math.sin(heading + sway) * DART_SPEED * dt;
+      }
+
+      // Each point of the spine follows the one ahead, bending only so far.
+      for (var i = 1; i < spine.length; i++) {
+        var a = spine[i - 1];
+        var b = spine[i];
+        var angle = Math.atan2(b.y - a.y, b.x - a.x);
+        if (i > 1) {
+          var before = spine[i - 2];
+          var straight = Math.atan2(a.y - before.y, a.x - before.x);
+          var bend = Math.atan2(Math.sin(angle - straight), Math.cos(angle - straight));
+          var limit = i <= HIP ? 0.22 : 0.4;
+          angle = straight + Math.max(-limit, Math.min(limit, bend));
+        }
+        b.x = a.x + Math.cos(angle) * SPACING;
+        b.y = a.y + Math.sin(angle) * SPACING;
+      }
+
+      // Feet stay planted while the body passes, then step in diagonal pairs.
+      feet.forEach(function (foot) {
+        if (foot.t < 1) {
+          foot.t = Math.min(1, foot.t + dt * 11);
+          foot.x = foot.fromX + (foot.toX - foot.fromX) * foot.t;
+          foot.y = foot.fromY + (foot.toY - foot.fromY) * foot.t;
+          return;
+        }
+        var rest = restPosition(foot, 0);
+        var stretched = Math.hypot(rest.x - foot.x, rest.y - foot.y);
+        if (stretched > 2.6 && !stepping(1 - foot.pair)) {
+          var ahead = restPosition(foot, moving ? 2.4 : 0);
+          foot.fromX = foot.x;
+          foot.fromY = foot.y;
+          foot.toX = ahead.x;
+          foot.toY = ahead.y;
+          foot.t = 0;
+        }
+      });
+    }
+
+    var cells = {};
+    function mark(x, y, kind) {
+      var cx = Math.round(x);
+      var cy = Math.round(y);
+      if (cx < 0 || cy < 0 || cx > cols || cy > rows) return;
+      var key = cx + "," + cy;
+      if (!cells[key] || cells[key] < kind) cells[key] = kind;
+    }
+    function blob(x, y, r, kind) {
+      var n = Math.ceil(r);
+      for (var dy = -n; dy <= n; dy++) {
+        for (var dx = -n; dx <= n; dx++) {
+          var px = Math.round(x) + dx;
+          var py = Math.round(y) + dy;
+          if (Math.hypot(px - x, py - y) <= r) mark(px, py, kind);
+        }
+      }
+    }
+    function line(x0, y0, x1, y1, kind) {
+      var steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 1.5));
+      for (var i = 0; i <= steps; i++) mark(x0 + ((x1 - x0) * i) / steps, y0 + ((y1 - y0) * i) / steps, kind);
+    }
+    function draw() {
+      cells = {};
+      // Legs: joint to elbow to foot, with small toes.
+      feet.forEach(function (foot) {
+        var j = spine[foot.joint];
+        var prev = spine[foot.joint - 1];
+        var a = Math.atan2(prev.y - j.y, prev.x - j.x);
+        var bendBack = foot.joint === HIP ? 1 : -1;
+        var ex = (j.x + foot.x) / 2 - Math.cos(a) * 1.2 * bendBack;
+        var ey = (j.y + foot.y) / 2 - Math.sin(a) * 1.2 * bendBack;
+        line(j.x, j.y, ex, ey, 1);
+        line(ex, ey, foot.x, foot.y, 1);
+        blob(foot.x, foot.y, 0.8, 1);
+      });
+      for (var i = spine.length - 1; i >= 0; i--) blob(spine[i].x, spine[i].y, RADII[i], i <= 2 ? 2 : 1);
+      if (tongueTarget) {
+        var reach = tongue <= 1 ? tongue : 2 - tongue;
+        var h = spine[0];
+        line(h.x, h.y, h.x + (tongueTarget.x - h.x) * reach, h.y + (tongueTarget.y - h.y) * reach, 3);
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      Object.keys(cells).forEach(function (key) {
+        var kind = cells[key];
+        var parts = key.split(",");
+        ctx.globalAlpha = kind === 2 ? 0.42 : kind === 3 ? 0.7 : 0.28;
+        ctx.fillStyle = kind === 2 ? colors.head : kind === 3 ? ACCENT : colors.body;
+        ctx.fillRect(parts[0] * PITCH, parts[1] * PITCH, CELL, CELL);
+      });
+      if (fly) {
+        var fx = Math.round(fly.x) * PITCH;
+        var fy = Math.round(fly.y) * PITCH;
+        ctx.fillStyle = ACCENT;
+        ctx.globalAlpha = 0.95;
+        ctx.fillRect(fx, fy, CELL, CELL);
+        ctx.fillRect(fx + PITCH, fy, CELL, CELL);
+        ctx.globalAlpha = 0.5;
+        var up = Math.floor(wing) % 2 ? 1 : 2;
+        ctx.fillRect(fx - PITCH, fy - PITCH * up, CELL, CELL);
+        ctx.fillRect(fx + PITCH * 2, fy - PITCH * up, CELL, CELL);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    readColors();
+    resize();
+    placeLizard();
+    placeFly();
+    draw();
+    window.addEventListener("resize", function () {
+      resize();
+      draw();
+    });
+    var scheme = matchMedia("(prefers-color-scheme: dark)");
+    if (scheme.addEventListener) {
+      scheme.addEventListener("change", function () {
+        readColors();
+        draw();
+      });
+    }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var last = 0;
+    function frame(now) {
+      requestAnimationFrame(frame);
+      if (!last) last = now;
+      var dt = Math.min(0.05, (now - last) / 1000);
+      if (dt < 0.03) return;
+      last = now;
+      update(dt);
+      draw();
+    }
+    requestAnimationFrame(frame);
+  })();
+</script>

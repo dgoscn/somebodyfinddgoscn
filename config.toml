@@ -15,7 +15,17 @@ disableKinds = ["taxonomy", "term", "RSS"]
     "These days the machines are Kubernetes clusters and the explaining is done with traces, metrics and logs. I've built observability platforms for banks, fintechs and now autonomous vehicles, and picked up certifications in OpenTelemetry, Prometheus, AWS and Kubernetes along the way.",
     "I like reliable systems, sharing what I learn, and making complicated things a little simpler.",
   ]
+  featuredJobs = 4
   bragDocument = "https://dgooscn.thesimple.ink/"
+
+# Pages listed in the menu, in order. Add a block here for each new section.
+[[params.nav]]
+  name = "Home"
+  url = "/"
+
+[[params.nav]]
+  name = "Field notes"
+  url = "/field-notes/"
 
 [[params.links]]
   name = "LinkedIn"
@@ -28,3 +38,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
 [[params.links]]
   name = "Medium"
   url = "https://medium.com/@dgoscn"
+
+[[params.links]]
+  name = "Spotify"
+  url = "https://open.spotify.com/user/diego.amar4l"

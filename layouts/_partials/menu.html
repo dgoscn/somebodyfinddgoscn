@@ -1,0 +1,11 @@
+<button class="menu" type="button" popovertarget="site-menu" aria-label="Open the menu">
+  <span></span><span></span><span></span>
+</button>
+<nav class="menu-list" id="site-menu" popover aria-label="Site">
+  <ul>
+    {{ $here := .RelPermalink }}
+    {{ range site.Params.nav }}
+    <li><a href="{{ .url | relURL }}"{{ if eq (.url | relURL) $here }} aria-current="page"{{ end }}>{{ .name }}</a></li>
+    {{ end }}
+  </ul>
+</nav>

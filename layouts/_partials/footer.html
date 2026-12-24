@@ -1,0 +1,8 @@
+<footer>
+  <p class="found">Found him. Write to <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+  <ul class="links">
+    {{ range site.Params.links }}<li><a href="{{ .url }}" rel="noopener me">{{ .name }}</a></li>{{ end }}
+    <li><a href="{{ site.Params.bragDocument }}" rel="noopener">Brag document</a> <span class="muted">from 2023, outdated</span></li>
+  </ul>
+  <p class="muted">{{ site.Params.location }}. Copyright {{ now.Year }} {{ site.Params.author }}.</p>
+</footer>
